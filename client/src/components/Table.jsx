@@ -14,15 +14,15 @@ function TableHeader() {
 /* Responsible for rendering the data for our table. */
 const TableBody = (props) => { 
   // We use Array.map to create table rows from LinkData passed via props.
-  const rows = props.linkData.map((row, index) => {
+  const rows = props.linkData.map((row) => {
     return (
-      <tr key={index}>
+      <tr key={row.id}>
         <td>{row.name}</td>
         <td>
-          <a href={row.URL}>{row.URL}</a>
+          <a href={row.url}>{row.url}</a>
         </td>
         <td>
-          <button onClick={() => props.removeLink(index)}>Delete</button>
+          <button onClick={() => props.removeLink(row.id)}>Delete</button>
         </td>
       </tr>
     )

@@ -1,17 +1,48 @@
 import Table from "./Table"
 import Form from "./Form"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 function LinkContainer() {
   const [favLinks, setFavLinks] = useState([])
 
-  const handleRemove = (index) => {
-    setFavLinks((prev) => prev.filter((_, i) => i !== index))
+  // Fetch data from database for the table
+  const fetchLinks = async () => {
+    try {
+      const response = await fetch("/links")
+      const data = await response.json()
+      setFavLinks(data)
+    } catch (error) {
+      console.error("Error fetching links:", error)
+    }
   }
 
-  const handleSubmit = (favLink) => {
-    setFavLinks([...favLinks, favLink])
+  useEffect(() => {
+    fetchLinks()
+  }, [])
+
+  const handleSubmit = async (favLink) => {
+    try {
+      const response = await fetch("/links", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(favLink),
+      })
+      fetchLinks()
+    } catch (error) {
+      console.error("Error adding link:", error)
+    }
+  }
+
+  const handleRemove = async (id) => {
+    try {
+      const response = await fetch(`/links/${id}`, {
+        method: "DELETE",
+      })
+      fetchLinks()
+    } catch (error) {
+      console.error("Error deleting link:", error)
+    }
   }
 
   return (

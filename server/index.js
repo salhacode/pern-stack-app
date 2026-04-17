@@ -1,10 +1,18 @@
 const express = require('express')
 const app = express()
+const path = require('path')
 const db = require('./queries')
 const port = 9001
 
-app.get('/', (req, res) => {
-  res.send('Hello from the server!')
+// Middleware
+app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
+// Host React app as static files
+app.use(express.static(path.resolve(__dirname, '../client/dist')))
+
+// Route to serve the React app
+app.get('/', (request, response) => {
+  response.sendFile(path.resolve(__dirname, '../client/dist', 'index.html'))
 })
 
 // CRUD operations
