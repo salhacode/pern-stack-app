@@ -2,7 +2,7 @@ const express = require('express')
 const app = express()
 const path = require('path')
 const db = require('./queries')
-const port = 9001
+const port = process.env.PORT || 9001
 
 // Middleware
 app.use(express.json())
