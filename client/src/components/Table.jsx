@@ -18,11 +18,30 @@ const TableBody = (props) => {
     return (
       <tr key={row.id}>
         <td>{row.name}</td>
+        <td><a href={row.url}>{row.url}</a></td>
         <td>
-          <a href={row.url}>{row.url}</a>
-        </td>
-        <td>
-          <button onClick={() => props.removeLink(row.id)}>Delete</button>
+          <button 
+            type="button"
+            onClick={() => {
+              const newName = prompt("Enter a new name for the link:", row.name)
+              const newURL = prompt("Enter a new URL for the link:", row.url)
+              if (newName && newURL) {
+                props.updateLink({ id: row.id, name: newName, url: newURL })
+              }
+            }}
+          >
+            Update
+          </button>{" "}
+          <button 
+            type="button" 
+            onClick={() => {
+              if (confirm("Are you sure you want to delete this link?")) {
+                props.removeLink(row.id)
+              }
+            }}
+          >
+            Delete
+          </button>
         </td>
       </tr>
     )
@@ -35,7 +54,11 @@ function Table(props) {
   return (
     <table>
       <TableHeader />
-      <TableBody linkData={props.linkData} removeLink={props.removeLink} />    
+      <TableBody
+        linkData={props.linkData}
+        updateLink={props.updateLink}
+        removeLink={props.removeLink}
+      />    
     </table>
   )
 }

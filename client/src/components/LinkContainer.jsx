@@ -34,6 +34,19 @@ function LinkContainer() {
     }
   }
 
+  const handleUpdate = async (favLink) => {
+    try {
+      const response = await fetch(`/links/${favLink.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: favLink.name, URL: favLink.url }),
+      })
+      fetchLinks()
+    } catch (error) {
+      console.error("Error updating link:", error)
+    }
+  }
+
   const handleRemove = async (id) => {
     try {
       const response = await fetch(`/links/${id}`, {
@@ -49,7 +62,11 @@ function LinkContainer() {
     <div>
       <h1>My Favorite Links</h1>
       <p>Add a new link with a name and URL to the table!</p>
-      <Table linkData={favLinks} removeLink={handleRemove} />
+      <Table
+        linkData={favLinks}
+        updateLink={handleUpdate}
+        removeLink={handleRemove}
+      />
       <h1>Add New</h1>
       <Form submitNewLink={handleSubmit} /> 
     </div>
